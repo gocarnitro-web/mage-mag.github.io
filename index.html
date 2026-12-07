@@ -1,0 +1,1600 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORM RUSSIA — Новогодний портал заявок и форум</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat+Alternates:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat Alternates', 'Inter', 'sans-serif']
+                    },
+                    colors: {
+                        storm: {
+                            950: '#050b18',
+                            900: '#0a1428',
+                            800: '#10203d',
+                            700: '#172e54'
+                        },
+                        ice: {
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9'
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        },
+                        festive: {
+                            500: '#ef4444',
+                            600: '#dc2626'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Базовый полноэкранный зимний фон без горизонтального скролла */
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top, #13284b 0%, #091326 48%, #040914 100%);
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(10, 20, 40, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(125, 211, 252, 0.16);
+            box-shadow: 0 18px 42px -12px rgba(2, 6, 23, 0.72);
+        }
+
+        .glass-card {
+            background: rgba(15, 29, 56, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(251, 191, 36, 0.35);
+            box-shadow: 0 14px 30px -12px rgba(14, 165, 233, 0.24);
+        }
+
+        /* Новогодняя гирлянда вверху */
+        .garland-strip {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 12px;
+            background: rgba(4, 10, 22, 0.88);
+            border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+            overflow: hidden;
+        }
+
+        .bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 9999px;
+            position: relative;
+            animation: bulbTwinkle 2.1s infinite ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            border-radius: 2px;
+            background: #334155;
+        }
+
+        .bulb:nth-child(4n+1) {
+            background: #f87171;
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.85);
+            animation-delay: 0s;
+        }
+
+        .bulb:nth-child(4n+2) {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+            animation-delay: 0.45s;
+        }
+
+        .bulb:nth-child(4n+3) {
+            background: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+            animation-delay: 0.9s;
+        }
+
+        .bulb:nth-child(4n) {
+            background: #34d399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+            animation-delay: 1.35s;
+        }
+
+        @keyframes bulbTwinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.42; transform: scale(0.88); }
+        }
+
+        /* Слой снегопада */
+        #snowContainer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(224, 242, 254, 0.82);
+            user-select: none;
+            animation-name: snowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translateY(-20px) translateX(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(52vh) translateX(18px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(106vh) translateX(-14px) rotate(360deg);
+            }
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(5, 11, 24, 0.5);
+            border-radius: 9999px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.28);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen flex flex-col relative selection:bg-gold-400 selection:text-storm-950">
+    <!-- Слой падающего снега -->
+    <div id="snowContainer" aria-hidden="true"></div>
+
+    <!-- Новогодняя гирлянда сверху -->
+    <div class="garland-strip relative z-20 w-full" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb hidden sm:inline-block"></span><span class="bulb hidden sm:inline-block"></span>
+        <span class="bulb hidden sm:inline-block"></span><span class="bulb hidden sm:inline-block"></span>
+        <span class="bulb hidden md:inline-block"></span><span class="bulb hidden md:inline-block"></span>
+        <span class="bulb hidden md:inline-block"></span><span class="bulb hidden md:inline-block"></span>
+        <span class="bulb hidden lg:inline-block"></span><span class="bulb hidden lg:inline-block"></span>
+        <span class="bulb hidden lg:inline-block"></span><span class="bulb hidden lg:inline-block"></span>
+    </div>
+
+    <!-- Шапка портала STORM RUSSIA -->
+    <header class="relative z-20 w-full bg-storm-950/85 border-b border-ice-400/20 backdrop-blur-xl">
+        <div class="w-full max-w-none px-3 sm:px-6 lg:px-10 py-3.5">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+                <!-- Логотип и праздничный бейдж -->
+                <div class="flex flex-wrap items-center justify-between sm:justify-start gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ice-400 via-storm-700 to-gold-400 p-[1.5px] shadow-lg shadow-ice-500/20 shrink-0">
+                            <div class="w-full h-full rounded-[14px] bg-storm-950 flex items-center justify-center text-xl">
+                                🎄
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="#top" onclick="event.preventDefault(); openPortalLink('general');" class="font-display font-extrabold text-lg sm:text-xl tracking-wide bg-gradient-to-r from-white via-ice-200 to-gold-300 bg-clip-text text-transparent hover:brightness-125 transition-all">
+                                    STORM RUSSIA
+                                </a>
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold">
+                                    Сервер: Sergust
+                                </span>
+                                <a href="#portal-sergust" id="headerPortalLink" onclick="event.preventDefault(); openPortalLink('general');" class="px-2.5 py-0.5 rounded-full bg-ice-500/15 hover:bg-ice-500/25 border border-ice-400/35 text-ice-200 text-[11px] font-semibold transition-all">
+                                    🔗 storm-russia.ru/sergust
+                                </a>
+                            </div>
+                            <p class="text-xs text-slate-400">
+                                Сервер Sergust • Портал заявок, организаций, лидеров и кандидатов
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Быстрый ввод ника, снег и админ-панель -->
+                <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto justify-start xl:justify-end">
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 w-full sm:w-auto px-2.5 py-1.5 rounded-2xl bg-storm-900/95 border border-ice-400/30">
+                        <span class="text-ice-300 text-sm shrink-0">👤</span>
+                        <input
+                            type="text"
+                            id="quickNickInput"
+                            oninput="handleQuickNickInput(this.value)"
+                            placeholder="Укажите ник"
+                            aria-label="Укажите ник"
+                            class="flex-1 sm:w-40 min-w-0 bg-transparent text-white placeholder-slate-400 focus:outline-none text-xs sm:text-sm font-medium px-1"
+                        >
+                        <button
+                            type="button"
+                            onclick="fillExampleNick()"
+                            class="px-2.5 py-1.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/30 text-gold-300 text-xs font-bold shrink-0 cursor-pointer transition-all"
+                        >
+                            Пример
+                        </button>
+                        <button
+                            type="button"
+                            onclick="findMyApplicationsByQuickNick()"
+                            class="px-2.5 py-1.5 rounded-xl bg-ice-500/20 hover:bg-ice-500/30 border border-ice-400/35 text-ice-200 text-xs font-bold shrink-0 cursor-pointer transition-all"
+                        >
+                            Мои заявки
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="snowToggleBtn"
+                        onclick="toggleSnow()"
+                        class="px-3.5 py-2.5 rounded-2xl bg-storm-900/90 hover:bg-storm-800 border border-ice-400/30 text-xs font-semibold text-ice-200 flex items-center gap-1.5 shrink-0 cursor-pointer transition-all"
+                    >
+                        <span id="snowIcon">❄️</span>
+                        <span id="snowLabel">Снег: ВКЛ</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="navBtn_admin"
+                        onclick="switchTab('admin')"
+                        class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-festive-600 to-gold-600 hover:from-festive-500 hover:to-gold-500 border border-gold-300/40 text-xs font-display font-bold text-white shadow-lg shadow-festive-950/50 flex items-center gap-2 shrink-0 cursor-pointer transition-all"
+                    >
+                        <span>🛡️</span>
+                        <span>Админ-панель</span>
+                        <span id="pendingTotalBadge" class="px-2 py-0.5 rounded-full bg-storm-950/85 text-gold-300 text-[11px] font-extrabold">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Навигация по вкладкам -->
+            <nav class="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-2 overflow-x-auto custom-scroll pb-1" aria-label="Разделы портала">
+                <button type="button" id="navBtn_general" onclick="switchTab('general')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all">
+                    📝 Подать заявку
+                </button>
+                <button type="button" id="navBtn_orgs" onclick="switchTab('orgs')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all">
+                    🏛️ Организации
+                </button>
+                <button type="button" id="navBtn_leaders" onclick="switchTab('leaders')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all">
+                    👑 Заявки на пост Лидера
+                </button>
+                <button type="button" id="navBtn_candidates" onclick="switchTab('candidates')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all">
+                    🎯 Комната кандидатов
+                </button>
+                <button type="button" id="navBtn_news" onclick="switchTab('news')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all">
+                    📰 Новости и FAQ
+                </button>
+                <button type="button" id="navBtn_chat" onclick="switchTab('chat')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all">
+                    <span>💬 Общий чат</span>
+                    <span id="chatMsgBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-ice-500/20 text-ice-200">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Закреплённая строка статуса наборов и новостей -->
+    <div id="pinnedStatusBar" class="relative z-10 w-full bg-storm-900/80 border-b border-white/10 backdrop-blur-md">
+        <div class="w-full max-w-none px-3 sm:px-6 lg:px-10 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs">
+            <div class="flex items-start sm:items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-lg bg-gold-400/15 border border-gold-400/30 text-gold-300 font-bold shrink-0">
+                    📌 Закреплено
+                </span>
+                <p id="pinnedAnnouncementText" class="text-slate-200 truncate">
+                    Укажите ник или нажмите «Пример».
+                </p>
+            <!-- Закреплённая строка статуса наборов и новостей -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span id="openAdminPostsCount" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold"></span>
+                <span id="openLeaderOrgsCount" class="px-2.5 py-1 rounded-lg bg-ice-500/15 border border-ice-500/30 text-ice-300 font-semibold"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной полноэкранный контент -->
+    <main class="relative z-10 w-full max-w-none flex-1 px-3 sm:px-6 lg:px-10 py-6">
+        <!-- ВКЛАДКА 1: ПОДАТЬ ЗАЯВКУ -->
+        <section id="tab_general" class="tab-section space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Форма подачи общей заявки -->
+                <div class="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
+                        <div>
+                            <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                                🎄 Подача заявки — STORM RUSSIA (Sergust)
+                            </h1>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                Сервер <strong class="text-gold-300">Sergust</strong> • Заполните анкету, укажите Telegram и минимум 3 улучшения.
+                            </p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-ice-500/15 border border-ice-400/30 text-ice-200 text-xs font-semibold">
+                            Сервер Sergust
+                        </span>
+                    </div>
+
+                    <form id="generalAppForm" onsubmit="handleGeneralAppSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nickname" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Игровой Nick_Name <span class="text-festive-500">*</span>
+                                </label>
+                                <div class="flex gap-2">
+                                    <input
+                                        type="text"
+                                        id="nickname"
+                                        required
+                                        placeholder="Укажите ник (например: Artem_Volkov)"
+                                        class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                    >
+                                    <button
+                                        type="button"
+                                        onclick="fillExampleNick('nickname')"
+                                        class="px-3 py-2 rounded-2xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold shrink-0 cursor-pointer transition-all"
+                                    >
+                                        Пример
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="serverSelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Сервер STORM RUSSIA <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="serverSelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-gold-400/35 text-sm font-semibold text-gold-200 focus:outline-none focus:border-ice-400"
+                                >
+                                    <option value="Sergust" selected>Sergust</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="categorySelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Тип заявки <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="categorySelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-ice-400"
+                                >
+                                    <option value="Вступление в организацию">Вступление в организацию</option>
+                                    <option value="Пост лидера">Пост лидера</option>
+                                    <option value="Пост администратора / хелпера">Пост администратора / хелпера</option>
+                                    <option value="Новогодний ивент">Новогодний ивент</option>
+                                    <option value="Обращение / жалоба">Обращение / жалоба</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="categorySelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Направление заявки <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="categorySelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-ice-400"
+                                >
+                                    <option value="Вступление в организацию">Вступление в организацию</option>
+                                    <option value="Новогодний ивент / Конкурс">Новогодний ивент / Конкурс</option>
+                                    <option value="Старший состав фракции">Старший состав фракции</option>
+                                    <option value="Предложение / Обращение">Предложение / Обращение</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="telegramInput" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Telegram (@username) <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="telegramInput"
+                                    required
+                                    placeholder="@storm_player"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="discordInput" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Discord <span class="text-slate-400 font-normal">(необязательно)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="discordInput"
+                                    placeholder="например: artem_storm"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="descriptionInput" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                О себе, игровой уровень и цель заявки <span class="text-festive-500">*</span>
+                            </label>
+                            <textarea
+                                id="descriptionInput"
+                                rows="3"
+                                required
+                                placeholder="Укажите игровой уровень, ежедневный онлайн и почему хотите попасть на выбранное направление..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                            ></textarea>
+                        </div>
+
+                        <!-- Динамический блок минимум 3 улучшений -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-gold-400/25 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs sm:text-sm font-bold text-gold-300">
+                                        ✨ Улучшения (минимум 3) <span class="text-festive-500">*</span>
+                                    </span>
+                                    <p class="text-[11px] text-slate-400">
+                                        Напишите минимум 3 конкретных улучшения для развития фракции или сервера.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onclick="fillSampleImprovements('general')"
+                                        class="px-3 py-1.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold cursor-pointer transition-all"
+                                    >
+                                        ✨ Пример
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="addImprovementField('general')"
+                                        class="px-3 py-1.5 rounded-xl bg-ice-500/20 hover:bg-ice-500/30 border border-ice-400/35 text-ice-200 text-xs font-bold cursor-pointer transition-all"
+                                    >
+                                        + Добавить улучшение
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="improvementsList_general" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Прикрепление фото до 2.5 МБ -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label for="generalPhotoInput" class="text-xs sm:text-sm font-semibold text-slate-200">
+                                    📎 Скриншот / фото (до 2.5 МБ, необязательно)
+                                </label>
+                                <button
+                                    type="button"
+                                    id="generalClearPhotoBtn"
+                                    onclick="clearAttachedPhoto('general')"
+                                    class="hidden px-2.5 py-1 rounded-xl bg-festive-600/20 hover:bg-festive-600/35 border border-festive-500/40 text-red-200 text-xs font-semibold cursor-pointer"
+                                >
+                                    Удалить фото
+                                </button>
+                            </div>
+                            <input
+                                type="file"
+                                id="generalPhotoInput"
+                                accept="image/*"
+                                onchange="handlePhotoUpload(event, 'general')"
+                                class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-ice-500/20 file:text-ice-200 hover:file:bg-ice-500/30 cursor-pointer"
+                            >
+                            <div id="generalPhotoPreviewBox" class="hidden pt-1">
+                                <img id="generalPhotoPreviewImg" src="" alt="Превью фото" class="max-h-44 rounded-2xl border border-white/15 object-cover">
+                            </div>
+                        </div>
+
+                        <!-- Кнопки отправки и копирования анкеты -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button
+                                type="submit"
+                                class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-ice-500 via-storm-700 to-gold-500 hover:brightness-110 text-white font-display font-bold text-sm shadow-lg shadow-ice-900/50 cursor-pointer transition-all"
+                            >
+                                🚀 Отправить заявку
+                            </button>
+                            <button
+                                type="button"
+                                onclick="copyFormattedForm('general')"
+                                class="py-3.5 px-4 rounded-2xl bg-storm-950/90 hover:bg-storm-800 border border-white/15 text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer transition-all"
+                            >
+                                📋 Копировать анкету
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Карточка после успешной отправки -->
+                    <div id="createdTicketBox" class="hidden mt-5 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Заявка зарегистрирована</p>
+                                <p id="createdTicketNumber" class="font-display text-lg font-extrabold text-white mt-0.5">#SR-0000</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="copyTicketNumber()"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs font-bold cursor-pointer"
+                                >
+                                    Скопировать номер
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="checkTicketFromCreated()"
+                                    class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer"
+                                >
+                                    Проверить статус
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: проверка статуса, поиск по нику и краткий FAQ -->
+                <div class="xl:col-span-5 space-y-6">
+                    <!-- Проверка статуса и поиск по Nick_Name -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                        <div>
+                            <h2 class="font-display text-lg sm:text-xl font-bold text-white">
+                                🔍 Проверка заявок и статуса
+                            </h2>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Узнайте статус по номеру тикета (например <span class="text-gold-300 font-semibold">#SR-2001</span>) или найдите все заявки по игровому нику.
+                            </p>
+                        </div>
+
+                        <!-- Поиск по номеру -->
+                        <div class="space-y-2">
+                            <label for="ticketSearchInput" class="block text-xs font-bold text-slate-200">
+                                Поиск по номеру заявки
+                            </label>
+                            <div class="flex gap-2">
+                                <input
+                                    type="text"
+                                    id="ticketSearchInput"
+                                    placeholder="#SR-1001 или 1001"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                                <button
+                                    type="button"
+                                    onclick="checkTicketByNumber()"
+                                    class="px-4 py-2.5 rounded-2xl bg-ice-500/25 hover:bg-ice-500/35 border border-ice-400/40 text-ice-100 text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition-all"
+                                >
+                                    Проверить
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Поиск по Nick_Name -->
+                        <div class="space-y-2 pt-2 border-t border-white/10">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="searchByNicknameInput" class="block text-xs font-bold text-slate-200">
+                                    Все заявки по Nick_Name
+                                </label>
+                                <button
+                                    type="button"
+                                    onclick="fillExampleNick('searchByNicknameInput')"
+                                    class="text-xs font-bold text-gold-300 hover:text-gold-200 cursor-pointer"
+                                >
+                                    Пример ника
+                                </button>
+                            </div>
+                            <div class="flex gap-2">
+                                <input
+                                    type="text"
+                                    id="searchByNicknameInput"
+                                    placeholder="Укажите ник (например: Artem_Volkov)"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                >
+                                <button
+                                    type="button"
+                                    onclick="searchApplicationsByNickname()"
+                                    class="px-4 py-2.5 rounded-2xl bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition-all"
+                                >
+                                    Найти
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Результат проверки -->
+                        <div id="ticketSearchResult" class="space-y-3 max-h-[460px] overflow-y-auto custom-scroll pr-1">
+                            <div class="p-4 rounded-2xl bg-storm-950/65 border border-white/10 text-xs text-slate-300">
+                                Введите номер заявки или нажмите <strong>«Мои заявки»</strong> в шапке, чтобы увидеть текущий статус и ответ администрации.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Краткий FAQ -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-display text-base sm:text-lg font-bold text-white">
+                                ❄️ Краткий FAQ и правила обзвона (Sergust)
+                            </h2>
+                            <button
+                                type="button"
+                                onclick="switchTab('news')"
+                                class="text-xs font-bold text-ice-300 hover:text-ice-200 cursor-pointer"
+                            >
+                                Весь FAQ →
+                            </button>
+                        </div>
+                        <div class="space-y-2.5 text-xs text-slate-300">
+                            <div class="p-3 rounded-2xl bg-storm-950/70 border border-white/10">
+                                <p class="font-bold text-white">Правила обзвона на сервере Sergust</p>
+                                <p class="mt-1 text-slate-400">Заходите в канал ожидания за 5 минут до начала, держите связь в Telegram открытой и отвечайте честно без подсказок.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-storm-950/70 border border-white/10">
+                                <p class="font-bold text-white">Минимум 3 улучшения и обязательный Telegram</p>
+                                <p class="mt-1 text-slate-400">Укажите свой @username в Telegram и минимум 3 улучшения. Discord указывать необязательно.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-storm-950/70 border border-white/10">
+                                <p class="font-bold text-white">Прикрепление фото до 2.5 МБ</p>
+                                <p class="mt-1 text-slate-400">При необходимости прикрепите скриншот статистики или паспорта с устройства размером до 2.5 МБ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: ОРГАНИЗАЦИИ (ВСЕ 11 ФРАКЦИЙ BLACK RUSSIA) -->
+        <section id="tab_orgs" class="tab-section hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-white/10">
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            🏛️ Организации STORM RUSSIA — Сервер Sergust
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Все 11 фракций (8 государственных и 3 криминальные) на сервере <strong class="text-gold-300">Sergust</strong>: статус набора в состав и на пост Лидера.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+                        <input
+                            type="text"
+                            id="orgSearchInput"
+                            oninput="renderOrganizations()"
+                            placeholder="Поиск фракции (например: ФСБ, ГИБДД, ОПГ)..."
+                            class="w-full sm:w-72 px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                        >
+                        <div class="flex items-center gap-1.5 bg-storm-950/85 p-1 rounded-2xl border border-white/10 shrink-0">
+                            <button type="button" id="orgFilter_all" onclick="setOrgFilter('all')" class="org-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all">Все (11)</button>
+                            <button type="button" id="orgFilter_gov" onclick="setOrgFilter('gov')" class="org-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all">Гос. (8)</button>
+                            <button type="button" id="orgFilter_gang" onclick="setOrgFilter('gang')" class="org-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all">ОПГ (3)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="orgsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 mt-6"></div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 3: ЗАЯВКИ НА ПОСТ ЛИДЕРА -->
+        <section id="tab_leaders" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Левая колонка: анкета на пост Лидера -->
+                <div class="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-7">
+                    <div class="pb-4 mb-5 border-b border-white/10">
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            👑 Заявки на пост Лидера фракции — Sergust
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Вакансии лидеров для 11 организаций сервера <strong class="text-gold-300">Sergust</strong>: укажите опыт, уровень, онлайн, Telegram и минимум 3 улучшения.
+                        </p>
+                    </div>
+
+                    <!-- Автопроверка критериев кандидата в лидеры -->
+                    <div id="leaderCriteriaBox" class="mb-5 p-4 rounded-2xl bg-storm-950/80 border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+
+                    <form id="leaderAppForm" onsubmit="handleLeaderAppSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="leaderOrgSelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Организация <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="leaderOrgSelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                                ></select>
+                            </div>
+
+                            <div>
+                                <label for="leaderServerSelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Сервер <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="leaderServerSelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-gold-400/35 text-sm font-semibold text-gold-200 focus:outline-none focus:border-gold-400"
+                                >
+                                    <option value="Sergust" selected>Sergust</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="leaderNickname" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Игровой Nick_Name <span class="text-festive-500">*</span>
+                                </label>
+                                <div class="flex gap-2">
+                                    <input
+                                        type="text"
+                                        id="leaderNickname"
+                                        required
+                                        placeholder="Укажите ник (например: Artem_Volkov)"
+                                        class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                    >
+                                    <button
+                                        type="button"
+                                        onclick="fillExampleNick('leaderNickname')"
+                                        class="px-3 py-2 rounded-2xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold shrink-0 cursor-pointer transition-all"
+                                    >
+                                        Пример
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="leaderRealName" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Имя и возраст <span class="text-festive-500">*</span>
+                                </label>
+                                <div class="flex gap-2">
+                                    <input
+                                        type="text"
+                                        id="leaderRealName"
+                                        required
+                                        placeholder="Артём"
+                                        class="w-1/2 px-3 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                    >
+                                    <input
+                                        type="number"
+                                        id="leaderAge"
+                                        min="10"
+                                        max="80"
+                                        required
+                                        oninput="updateLeaderCriteria()"
+                                        placeholder="15+"
+                                        class="w-1/2 px-3 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label for="leaderLevel" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Игровой lvl <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    id="leaderLevel"
+                                    min="1"
+                                    max="200"
+                                    required
+                                    oninput="updateLeaderCriteria()"
+                                    placeholder="8+"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="leaderOnline" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Онлайн в день <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="leaderOnline"
+                                    required
+                                    placeholder="3–4 часа"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="leaderTelegram" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Telegram <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="leaderTelegram"
+                                    required
+                                    oninput="updateLeaderCriteria()"
+                                    placeholder="@username"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="leaderDiscord" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Discord <span class="text-slate-400 font-normal">(необяз.)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="leaderDiscord"
+                                    placeholder="ник#0000"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="leaderExperience" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                Опыт на руководящих постах / СС <span class="text-festive-500">*</span>
+                            </label>
+                            <textarea
+                                id="leaderExperience"
+                                rows="2"
+                                required
+                                placeholder="Опишите ваш опыт на посту лидера, заместителя или старшего состава..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
+                            ></textarea>
+                        </div>
+
+                        <!-- Улучшения для фракции (минимум 3) -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-gold-400/25 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-gold-300">
+                                    👑 Улучшения для фракции (минимум 3) <span class="text-festive-500">*</span>
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onclick="fillSampleImprovements('leader')"
+                                        class="px-3 py-1.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold cursor-pointer"
+                                    >
+                                        ✨ Пример
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="addImprovementField('leader')"
+                                        class="px-3 py-1.5 rounded-xl bg-ice-500/20 hover:bg-ice-500/30 border border-ice-400/35 text-ice-200 text-xs font-bold cursor-pointer"
+                                    >
+                                        + Добавить улучшение
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="improvementsList_leader" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Фото до 2.5 МБ -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="leaderPhotoInput" class="text-xs sm:text-sm font-semibold text-slate-200">
+                                    📎 Скриншот статистики / /mm (до 2.5 МБ, необязательно)
+                                </label>
+                                <button
+                                    type="button"
+                                    id="leaderClearPhotoBtn"
+                                    onclick="clearAttachedPhoto('leader')"
+                                    class="hidden px-2.5 py-1 rounded-xl bg-festive-600/20 hover:bg-festive-600/35 border border-festive-500/40 text-red-200 text-xs font-semibold cursor-pointer"
+                                >
+                                    Удалить фото
+                                </button>
+                            </div>
+                            <input
+                                type="file"
+                                id="leaderPhotoInput"
+                                accept="image/*"
+                                onchange="handlePhotoUpload(event, 'leader')"
+                                class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-400/20 file:text-gold-200 hover:file:bg-gold-400/30 cursor-pointer"
+                            >
+                            <div id="leaderPhotoPreviewBox" class="hidden pt-1">
+                                <img id="leaderPhotoPreviewImg" src="" alt="Превью фото лидера" class="max-h-44 rounded-2xl border border-white/15 object-cover">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button
+                                type="submit"
+                                class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-500 to-festive-600 hover:brightness-110 text-white font-display font-bold text-sm shadow-lg cursor-pointer transition-all"
+                            >
+                                👑 Подать заявку на Лидера
+                            </button>
+                            <button
+                                type="button"
+                                onclick="copyFormattedForm('leader')"
+                                class="py-3.5 px-4 rounded-2xl bg-storm-950/90 hover:bg-storm-800 border border-white/15 text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer transition-all"
+                            >
+                                📋 Копировать анкету
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Правая колонка: список допущенных на обзвон Лидеров -->
+                <div class="xl:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-white">
+                            📋 Допущенные на обзвон Лидеров
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Кандидаты, одобренные главной администрацией STORM RUSSIA на прохождение обзвона.
+                        </p>
+                    </div>
+                    <div id="admittedLeadersList" class="space-y-3 max-h-[720px] overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 4: КОМНАТА КАНДИДАТОВ (АДМИНИСТРАЦИЯ) -->
+        <section id="tab_candidates" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Левая колонка: инструкция + анкета в администрацию -->
+                <div class="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            🎯 Комната кандидатов — Администрация (Sergust)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Подавайте заявление на открытый пост администрации сервера <strong class="text-gold-300">Sergust</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Инструкция куда и как подавать -->
+                    <div class="p-4 rounded-2xl bg-ice-500/10 border border-ice-400/30 space-y-2 text-xs sm:text-sm text-slate-200">
+                        <p class="font-bold text-ice-200">📌 Куда и как подавать заявление в администрацию на сервере Sergust:</p>
+                        <ul class="list-disc list-inside space-y-1 text-xs text-slate-300">
+                            <li><strong>Шаг 1:</strong> выберите открытый пост администрации для сервера <strong>Sergust</strong> в форме ниже.</li>
+                            <li><strong>Шаг 2:</strong> заполните возраст, уровень, часовой пояс, обязательный <strong>Telegram</strong> (Discord — необязателен), прикрепите фото до 2.5 МБ и напишите <strong>минимум 3 улучшения</strong>.</li>
+                            <li><strong>Шаг 3:</strong> после проверки в админ-панели допущенные кандидаты появляются в списке «Список допущенных кандидатов».</li>
+                        </ul>
+                    </div>
+
+                    <!-- Плашка статуса набора постов администрации -->
+                    <div id="adminRecruitmentStatusBox"></div>
+
+                    <!-- Автопроверка критериев -->
+                    <div id="candCriteriaBox" class="p-4 rounded-2xl bg-storm-950/80 border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+
+                    <form id="candidateAppForm" onsubmit="handleCandidateAppSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="candPostSelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Пост администрации <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="candPostSelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-ice-400"
+                                ></select>
+                            </div>
+
+                            <div>
+                                <label for="candServerSelect" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Сервер <span class="text-festive-500">*</span>
+                                </label>
+                                <select
+                                    id="candServerSelect"
+                                    required
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-gold-400/35 text-sm font-semibold text-gold-200 focus:outline-none focus:border-ice-400"
+                                >
+                                    <option value="Sergust" selected>Sergust</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="candNickname" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Игровой Nick_Name <span class="text-festive-500">*</span>
+                                </label>
+                                <div class="flex gap-2">
+                                    <input
+                                        type="text"
+                                        id="candNickname"
+                                        required
+                                        placeholder="Укажите ник (например: Artem_Volkov)"
+                                        class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                    >
+                                    <button
+                                        type="button"
+                                        onclick="fillExampleNick('candNickname')"
+                                        class="px-3 py-2 rounded-2xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold shrink-0 cursor-pointer transition-all"
+                                    >
+                                        Пример
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="candAge" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Возраст <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    id="candAge"
+                                    min="10"
+                                    max="80"
+                                    required
+                                    oninput="updateCandidateCriteria()"
+                                    placeholder="15+"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label for="candLevel" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Уровень <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    id="candLevel"
+                                    min="1"
+                                    max="200"
+                                    required
+                                    oninput="updateCandidateCriteria()"
+                                    placeholder="7+"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="candTimezone" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Часовой пояс <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="candTimezone"
+                                    required
+                                    placeholder="МСК / +2 МСК"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="candTelegram" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Telegram <span class="text-festive-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="candTelegram"
+                                    required
+                                    oninput="updateCandidateCriteria()"
+                                    placeholder="@username"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="candDiscord" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                    Discord <span class="text-slate-400 font-normal">(необяз.)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="candDiscord"
+                                    placeholder="ник#0000"
+                                    class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="candMotivation" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+                                Почему хотите в команду администрации? <span class="text-festive-500">*</span>
+                            </label>
+                            <textarea
+                                id="candMotivation"
+                                rows="2"
+                                required
+                                placeholder="Расскажите о готовности помогать игрокам и соблюдать правила проекта..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                            ></textarea>
+                        </div>
+
+                        <!-- Улучшения для администрации (минимум 3) -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-ice-400/25 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-ice-200">
+                                    🛡️ Улучшения для сервера / админ-состава (минимум 3) <span class="text-festive-500">*</span>
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onclick="fillSampleImprovements('cand')"
+                                        class="px-3 py-1.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs font-bold cursor-pointer"
+                                    >
+                                        ✨ Пример
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="addImprovementField('cand')"
+                                        class="px-3 py-1.5 rounded-xl bg-ice-500/20 hover:bg-ice-500/30 border border-ice-400/35 text-ice-200 text-xs font-bold cursor-pointer"
+                                    >
+                                        + Добавить улучшение
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="improvementsList_cand" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Фото до 2.5 МБ -->
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="candPhotoInput" class="text-xs sm:text-sm font-semibold text-slate-200">
+                                    📎 Скриншот статистики / наказаний (до 2.5 МБ, необязательно)
+                                </label>
+                                <button
+                                    type="button"
+                                    id="candClearPhotoBtn"
+                                    onclick="clearAttachedPhoto('cand')"
+                                    class="hidden px-2.5 py-1 rounded-xl bg-festive-600/20 hover:bg-festive-600/35 border border-festive-500/40 text-red-200 text-xs font-semibold cursor-pointer"
+                                >
+                                    Удалить фото
+                                </button>
+                            </div>
+                            <input
+                                type="file"
+                                id="candPhotoInput"
+                                accept="image/*"
+                                onchange="handlePhotoUpload(event, 'cand')"
+                                class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-ice-500/20 file:text-ice-200 hover:file:bg-ice-500/30 cursor-pointer"
+                            >
+                            <div id="candPhotoPreviewBox" class="hidden pt-1">
+                                <img id="candPhotoPreviewImg" src="" alt="Превью фото кандидата" class="max-h-44 rounded-2xl border border-white/15 object-cover">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button
+                                type="submit"
+                                id="candSubmitBtn"
+                                class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-ice-500 to-gold-500 hover:brightness-110 text-storm-950 font-display font-extrabold text-sm shadow-lg cursor-pointer transition-all"
+                            >
+                                🎯 Отправить заявление в Администрацию
+                            </button>
+                            <button
+                                type="button"
+                                onclick="copyFormattedForm('cand')"
+                                class="py-3.5 px-4 rounded-2xl bg-storm-950/90 hover:bg-storm-800 border border-white/15 text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer transition-all"
+                            >
+                                📋 Копировать анкету
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Правая колонка: список допущенных кандидатов к обзвону -->
+                <div class="xl:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-white">
+                            ✅ Список допущенных кандидатов
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Игроки, допущенные к обзвону на посты администрации и хелперов STORM RUSSIA.
+                        </p>
+                    </div>
+                    <div id="admittedCandidatesList" class="space-y-3 max-h-[760px] overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 5: НОВОСТИ И FAQ -->
+        <section id="tab_news" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Лента новостей STORM RUSSIA -->
+                <div class="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+                    <div class="pb-4 border-b border-white/10">
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            📰 Новости и объявления STORM RUSSIA
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Актуальные события новогоднего сезона, открытия наборов и важные сообщения администрации.
+                        </p>
+                    </div>
+                    <div id="newsFeedList" class="space-y-4"></div>
+                </div>
+
+                <!-- Подробный FAQ -->
+                <div class="xl:col-span-5 glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+                    <div class="pb-4 border-b border-white/10">
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-white">
+                            ❓ Частые вопросы и правила обзвона (Sergust)
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Памятка по проверке заявок, обзвонам и работе форума на сервере Sergust.
+                        </p>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10">
+                            <p class="font-bold text-gold-300">1. Как проверить статус своей заявки?</p>
+                            <p class="mt-1 text-slate-300">Перейдите во вкладку «Подать заявку», введите номер вида <code class="text-ice-200">#SR-XXXX</code> или нажмите «Мои заявки» в шапке.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10">
+                            <p class="font-bold text-gold-300">2. Правила прохождения обзвона на Sergust</p>
+                            <p class="mt-1 text-slate-300">Не используйте посторонние подсказки и шпаргалки, будьте готовы ответить на вопросы по правилам сервера, RP-ситуациям и обязанностям выбранного поста.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10">
+                            <p class="font-bold text-gold-300">3. Обязателен ли Discord при подаче заявки?</p>
+                            <p class="mt-1 text-slate-300">Нет, Discord необязателен. Обязательным контактом является Telegram (@username).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-storm-950/75 border border-white/10">
+                            <p class="font-bold text-gold-300">4. Можно ли прикрепить скриншот статистики?</p>
+                            <p class="mt-1 text-slate-300">Да, в формах заявок и в общем чате можно прикрепить фото с устройства размером до 2.5 МБ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 6: ОБЩИЙ ЧАТ -->
+        <section id="tab_chat" class="tab-section hidden">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-white/10">
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            💬 Общий чат STORM RUSSIA — Сервер Sergust
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Комнаты сервера <strong class="text-gold-300">Sergust</strong>: общение игроков, помощь по заявкам и новогодний вайб.
+                        </p>
+                    </div>
+
+                    <!-- Комнаты чата -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="chatRoomBtn_general" onclick="switchChatRoom('general')" class="chat-room-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all">
+                            # общий-чат
+                        </button>
+                        <button type="button" id="chatRoomBtn_help" onclick="switchChatRoom('help')" class="chat-room-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all">
+                            # помощь-по-заявкам
+                        </button>
+                        <button type="button" id="chatRoomBtn_newyear" onclick="switchChatRoom('newyear')" class="chat-room-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all">
+                            # новогодний-вайб
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Настройки профиля игрока в чате -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-storm-950/75 border border-white/10">
+                    <div>
+                        <label for="chatNicknameInput" class="block text-[11px] font-bold text-slate-300 mb-1">Ваш Nick_Name</label>
+                        <div class="flex gap-1.5">
+                            <input
+                                type="text"
+                                id="chatNicknameInput"
+                                oninput="saveChatProfile()"
+                                placeholder="Укажите ник"
+                                class="w-full px-3 py-2 rounded-xl bg-storm-900 border border-white/15 text-xs text-white focus:outline-none focus:border-ice-400"
+                            >
+                            <button
+                                type="button"
+                                onclick="fillExampleNick('chatNicknameInput')"
+                                class="px-2.5 py-1.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 text-gold-300 text-xs font-bold shrink-0 cursor-pointer"
+                            >
+                                Пример
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="chatRoleSelect" class="block text-[11px] font-bold text-slate-300 mb-1">Тег / статус</label>
+                        <select
+                            id="chatRoleSelect"
+                            onchange="saveChatProfile()"
+                            class="w-full px-3 py-2 rounded-xl bg-storm-900 border border-white/15 text-xs text-white focus:outline-none focus:border-ice-400"
+                        >
+                            <option value="Игрок">❄️ Игрок</option>
+                            <option value="Кандидат">🎯 Кандидат</option>
+                            <option value="Лидер">👑 Лидер</option>
+                            <option value="Администратор">🛡️ Администратор</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <span id="chatAdminModeIndicator" class="w-full px-3 py-2 rounded-xl bg-storm-900/90 border border-white/10 text-xs text-slate-300 text-center">
+                            Режим модерации: выкл (войдите в Админ-панель для удаления)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Лента сообщений -->
+                <div id="chatMessagesList" class="h-[400px] sm:h-[460px] overflow-y-auto custom-scroll p-4 rounded-2xl bg-storm-950/80 border border-white/10 space-y-3"></div>
+
+                <!-- Быстрые эмодзи -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs text-slate-400 mr-1">Эмодзи:</span>
+                    <button type="button" onclick="insertChatEmoji('🎄')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">🎄</button>
+                    <button type="button" onclick="insertChatEmoji('❄️')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">❄️</button>
+                    <button type="button" onclick="insertChatEmoji('👑')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">👑</button>
+                    <button type="button" onclick="insertChatEmoji('🛡️')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">🛡️</button>
+                    <button type="button" onclick="insertChatEmoji('🔥')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">🔥</button>
+                    <button type="button" onclick="insertChatEmoji('😂')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">😂</button>
+                    <button type="button" onclick="insertChatEmoji('👍')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">👍</button>
+                    <button type="button" onclick="insertChatEmoji('🇷🇺')" class="px-2.5 py-1 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/10 text-sm cursor-pointer">🇷🇺</button>
+                </div>
+
+                <!-- Превью фото для чата -->
+                <div id="chatPhotoPreviewBox" class="hidden flex items-center gap-3 p-3 rounded-2xl bg-storm-950/90 border border-ice-400/30">
+                    <img id="chatPhotoPreviewImg" src="" alt="Фото для чата" class="h-16 w-24 object-cover rounded-xl border border-white/15">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold text-ice-200 truncate">Фото прикреплено к сообщению</p>
+                        <button type="button" onclick="clearAttachedPhoto('chat')" class="mt-1 text-xs text-red-300 hover:text-red-200 font-bold cursor-pointer">
+                            Убрать фото
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Форма отправки сообщения -->
+                <form onsubmit="handleChatSend(event)" class="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                        type="text"
+                        id="chatMessageInput"
+                        onkeydown="handleChatKeyDown(event)"
+                        placeholder="Напишите сообщение... (Enter — отправить, Shift+Enter — перенос)"
+                        class="flex-1 px-4 py-3 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-ice-400"
+                    >
+                    <label class="px-4 py-3 rounded-2xl bg-storm-950/90 hover:bg-storm-800 border border-white/15 text-xs sm:text-sm font-semibold text-ice-200 flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                        <span>📎 Фото</span>
+                        <input type="file" id="chatPhotoInput" accept="image/*" onchange="handlePhotoUpload(event, 'chat')" class="hidden">
+                    </label>
+                    <button
+                        type="submit"
+                        class="px-6 py-3 rounded-2xl bg-gradient-to-r from-ice-500 to-gold-500 hover:brightness-110 text-storm-950 font-display font-extrabold text-sm shrink-0 cursor-pointer transition-all"
+                    >
+                        Отправить
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 7: АДМИН-ПАНЕЛЬ -->
+        <section id="tab_admin" class="tab-section hidden space-y-6">
+            <!-- Блок авторизации администратора -->
+            <div id="adminLoginCard" class="glass-panel rounded-3xl p-6 sm:p-8 max-w-xl mx-auto space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-festive-600/20 border border-festive-500/40 flex items-center justify-center text-2xl">
+                        🛡️
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            Вход в Админ-панель
+                        </h1>
+                        <p class="text-xs text-slate-300">
+                            Управление наборами, постами администрации, заявками и новостями STORM RUSSIA.
+                        </p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                    <div>
+                        <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-200 mb-1.5">
+                            Пароль администратора
+                        </label>
+                        <input
+                            type="password"
+                            id="adminPasswordInput"
+                            required
+                            placeholder="Введите пароль"
+                            class="w-full px-4 py-3 rounded-2xl bg-storm-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                        >
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button
+                            type="submit"
+                            class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-festive-600 to-gold-600 hover:brightness-110 text-white font-display font-bold text-sm cursor-pointer"
+                        >
+                            Войти в панель
+                        </button>
+                        <button
+                            type="button"
+                            onclick="fillDemoAdminPass()"
+                            class="py-3 px-4 rounded-2xl bg-storm-950 hover:bg-storm-800 border border-gold-400/35 text-gold-300 text-xs font-bold cursor-pointer"
+                        >
+                            Подставить пароль
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Рабочая часть админ-панели -->
+            <div id="adminWorkspace" class="hidden space-y-6">
+                <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-white/10">
+                        <div>
+                            <h1 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                                🛡️ Админ-панель — STORM RUSSIA
+                            </h1>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                Открывайте/закрывайте наборы, создавайте посты администрации и модерируйте заявки.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="resetDemoData()"
+                                class="px-3.5 py-2 rounded-xl bg-storm-950 hover:bg-storm-800 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer"
+                            >
+                                🔄 Сбросить демо-данные
+                            </button>
+                            <button
+                                type="button"
+                                onclick="logoutAdmin()"
+                                class="px-3.5 py-2 rounded-xl bg-festive-600/20 hover:bg-festive-600/35 border border-festive-500/40 text-xs font-bold text-red-200 cursor-pointer"
+                            >
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Счётчики статистики -->
+                    <div id="adminStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+                    <!-- Подвкладки админ-панели -->
+                    <div class="flex items-center gap-2 overflow-x-auto custom-scroll pb-1">
+                        <button type="button" id="adminSubBtn_recruitment" onclick="switchAdminSubtab('recruitment')" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+                            ⚙️ Наборы и посты админов
+                        </button>
+                        <button type="button" id="adminSubBtn_general" onclick="switchAdminSubtab('general')" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+                            📝 Общие заявки
+                        </button>
+                        <button type="button" id="adminSubBtn_leaders" onclick="switchAdminSubtab('leaders')" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+                            👑 Заявки на Лидера
+                        </button>
+                        <button type="button" id="adminSubBtn_candidates" onclick="switchAdminSubtab('candidates')" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+                            🎯 Заявки в Администрацию
+                        </button>
+                        <button type="button" id="adminSubBtn_news" onclick="switchAdminSubtab('news')" class="admin-sub-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
+                            📰 Новости
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Подвкладка 1: Наборы и создание постов администрации -->
+                <div id="adminSub_recruitment" class="admin-sub-panel space-y-6">
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                        <!-- Создание нового поста администрации -->
+                        <div class="xl:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                            <h2 class="font-display text-lg font-bold text-white">
+                                ➕ Создать пост администрации
+                            </h2>
+                            <form onsubmit="handleCreateAdminPost(event)" class="space-y-3.5">
+                                <div>
+                                    <label for="newAdminPostTitle" class="block text-xs font-semibold text-slate-200 mb-1">
+                                        Название поста <span class="text-festive-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="newAdminPostTitle"
+                                        required
+                                        placeholder="Например: Следящий за новогодними ивентами"
+                                        class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="newAdminPostDesc" class="block text-xs font-semibold text-slate-200 mb-1">
+                                        Описание и требования <span class="text-festive-500">*</span>
+                                    </label>
+                                    <textarea
+                                        id="newAdminPostDesc"
+                                        rows="3"
+                                        required
+                                        placeholder="Требования к кандидату, обязанности и часовой пояс..."
+                                        class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                                    ></textarea>
+                                </div>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+                                    <input type="checkbox" id="newAdminPostOpen" checked class="rounded accent-emerald-400">
+                                    <span>Сразу открыть набор на этот пост</span>
+                                </label>
+                                <button
+                                    type="submit"
+                                    class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-ice-500 text-storm-950 font-display font-extrabold text-xs sm:text-sm cursor-pointer"
+                                >
+                                    Создать пост
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Список постов администрации и управление статусом -->
+                        <div class="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+                            <h2 class="font-display text-lg font-bold text-white">
+                                🛡️ Посты администрации (открытие / закрытие набора)
+                            </h2>
+                            <div id="adminPostsManageList" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Наборы в состав и на Лидера по 11 фракциям -->
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                        <h2 class="font-display text-lg font-bold text-white">
+                            🏛️ Управление наборами фракций (состав и пост Лидера)
+                        </h2>
+                        <div id="adminOrgsManageList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+                    </div>
+                </div>
+
+                <!-- Подвкладка 2: Модерация общих заявок -->
+                <div id="adminSub_general" class="admin-sub-panel hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <h2 class="font-display text-lg font-bold text-white">📝 Модерация общих заявок</h2>
+                    <div id="adminGeneralAppsList" class="space-y-4"></div>
+                </div>
+
+                <!-- Подвкладка 3: Модерация заявок на пост Лидера -->
+                <div id="adminSub_leaders" class="admin-sub-panel hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <h2 class="font-display text-lg font-bold text-white">👑 Модерация заявок на пост Лидера</h2>
+                    <div id="adminLeaderAppsList" class="space-y-4"></div>
+                </div>
+
+                <!-- Подвкладка 4: Модерация заявок в Администрацию -->
+                <div id="adminSub_candidates" class="admin-sub-panel hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <h2 class="font-display text-lg font-bold text-white">🎯 Модерация заявок в Администрацию</h2>
+                    <div id="adminCandidateAppsList" class="space-y-4"></div>
+                </div>
+
+                <!-- Подвкладка 5: Публикация новостей -->
+                <div id="adminSub_news" class="admin-sub-panel hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                    <h2 class="font-display text-lg font-bold text-white">📰 Публикация новости в ленту и закреплённую строку</h2>
+                    <form onsubmit="handlePublishNews(event)" class="space-y-3.5 max-w-2xl">
+                        <div>
+                            <label for="newsTitleInput" class="block text-xs font-semibold text-slate-200 mb-1">Заголовок новости *</label>
+                            <input
+                                type="text"
+                                id="newsTitleInput"
+                                required
+                                placeholder="Например: Новогодний обзвон на посты лидеров!"
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                            >
+                        </div>
+                        <div>
+                            <label for="newsTextInput" class="block text-xs font-semibold text-slate-200 mb-1">Текст объявления *</label>
+                            <textarea
+                                id="newsTextInput"
+                                rows="3"
+                                required
+                                placeholder="Подробности события или изменения на серверах..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-storm-950/85 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-400"
+                            ></textarea>
+                        </div>
+                        <button
+                            type="submit"
+                            class="px-5 py-3 rounded-2xl bg-gradient-to-r from-gold-400 to-festive-500 text-storm-950 font-display font-extrabold text-xs sm:text-sm cursor-pointer"
+                        >
+                            Опубликовать новость
+                        </button>
+                    </form>
+                    <div id="adminNewsManageList" class="space-y-3 pt-2"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер портала -->
+    <footer class="relative z-10 w-full bg-storm-950/90 border-t border-white/10 mt-10">
+        <div class="w-full max-w-none px-3 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+         
